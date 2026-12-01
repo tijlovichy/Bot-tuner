@@ -4,6 +4,7 @@ using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Helpers.Server;
 using SPTarkov.Server.Core.Models.Spt.Mod;
+using SPTarkov.Server.Core.Models.Spt.Tables;
 
 namespace Bottuner;
 
@@ -33,7 +34,8 @@ public record ModMetadata : IModMetadata
 [Injectable(TypePriority = OnLoadOrder.Preload + 1)]
 public class ReadJsonConfig(
         ISptLogger<ReadJsonConfig> logger,
-        ModHelper modHelper) : IOnLoad // Implement the IOnLoad interface so that this mod can do something
+        ModHelper modHelper, // Implement the IOnLoad interface so that this mod can do something
+        BotTable botTable): IOnLoad
 {
     /// <summary>
     /// This is called when this class is loaded, the order in which its loaded is set according to the type priority
@@ -49,6 +51,8 @@ public class ReadJsonConfig(
         var config = modHelper.GetJsonDataFromFile<ModConfig>(pathToMod, "config.json");
 
         logger.Success($"Read property: 'ExampleProperty' from config with value: {config.ExampleProperty}");
+        logger.Info($"Bot types found: {botTable.Types.Count}");
+        logger.Info(string.Join(", ", botTable.Types.Keys));
 
         // Return a completed task
         return Task.CompletedTask;
