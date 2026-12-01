@@ -54,6 +54,18 @@ public class ReadJsonConfig(
         logger.Info($"Bot types found: {botTable.Types.Count}");
         logger.Info(string.Join(", ", botTable.Types.Keys));
 
+        var assault= botTable.Types["assault"];
+        var look = assault.BotDifficulty["normal"].Look;
+        logger.Info($"Scav (normal) before: NoGrassDist={look.NoGrassDist}, NoGreenDist={look.NoGreenDist}");
+        foreach (var difficulty in assault.BotDifficulty)
+        {
+            var lookSettings = difficulty.Value.Look;
+            lookSettings.NoGrassDist = 20;
+            lookSettings.NoGreenDist = 20;
+            lookSettings.GoalToFullDissapearGreen = 3;
+            logger.Info($"Scav ({difficulty.Key}) changed: NoGrassDist={lookSettings.NoGrassDist}, NoGreenDist={lookSettings.NoGreenDist}");
+        }
+
         // Return a completed task
         return Task.CompletedTask;
     }
