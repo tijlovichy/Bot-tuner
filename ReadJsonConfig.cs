@@ -5,7 +5,7 @@ using SPTarkov.Server.Core.DI;
 using SPTarkov.Server.Core.Helpers.Server;
 using SPTarkov.Server.Core.Models.Spt.Mod;
 
-namespace Bot-tuner;
+namespace Bottuner;
 
 /// <summary>
 /// This is the replacement for the former package.json data. This is required for all mods.
